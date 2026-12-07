@@ -1,0 +1,6 @@
+{
+  "name": "ImpactOS",
+  "description": "Plateforme de gestion de programmes, suivi opérationnel de projets, accompagnement des bénéficiaires et mesure d'impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

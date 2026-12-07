@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #EFF5F1;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #E5EFE9;
+  --bg-hover: #E7F0EA;
+  --text-ink: #12241D;
+  --text-muted: #536B61;
+  --border-edge: #D4E1D9;
+  --brand: #16865B;
+  --brand-hover: #126E4B;
+  --brand-ink: #FFFFFF;
+  --brand-soft: rgba(22, 134, 91, 0.1);
+  --chart-grid: #D4E1D9;
+  --chart-axis: #536B61;
+  --chart-tooltip-bg: #FFFFFF;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #11251F;
+  --bg-surface: #1D382E;
+  --bg-surface-alt: #162C24;
+  --bg-hover: #25463A;
+  --text-ink: #ECF5F0;
+  --text-muted: #9BB4A9;
+  --border-edge: #2B4E40;
+  --brand: #39C58B;
+  --brand-hover: #2FB07A;
+  --brand-ink: #0A1D17;
+  --brand-soft: rgba(57, 197, 139, 0.14);
+  --chart-grid: #2B4E40;
+  --chart-axis: #9BB4A9;
+  --chart-tooltip-bg: #1D382E;
+}
+
+@theme inline {
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-secondary: var(--bg-surface-alt);
+  --color-hover: var(--bg-hover);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-border: var(--border-edge);
+  --color-primary: var(--brand);
+  --color-primary-hover: var(--brand-hover);
+  --color-primary-ink: var(--brand-ink);
+
+  --color-accent: #C18A55;
+  --color-success: #39815F;
+  --color-warning: #C58B36;
+  --color-danger: #B95E55;
+  --color-info: #5483A2;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-edge);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
